@@ -105,6 +105,18 @@ if(cursor.active)
 			//Identify target
 			activeTarget = targetSide[targetIndex]
 			
+			//Row attacks (action.targetRow): highlight and hit every living enemy on the same row as the chosen one
+			if(variable_struct_exists(activeAction, "targetRow")) && (activeAction.targetRow) && (_isEnemyTargeting)
+			{
+				var _rowTargets = []
+				for(var _r = 0; _r < array_length(oBattle.enemyUnits); _r++)
+				{
+					var _rowUnit = oBattle.enemyUnits[_r]
+					if(_rowUnit.hp > 0) && (_rowUnit.gridRow == activeTarget.gridRow) array_push(_rowTargets, _rowUnit)
+				}
+				activeTarget = _rowTargets
+			}
+			
 			//Toggle all mode
 			if(activeAction.targetAll == MODE.VARIES) && (_keyToggle) //Switch to all mode
 			{

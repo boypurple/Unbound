@@ -6,7 +6,8 @@ function ItemTypeToString(_enum_value) {
         "Consumable",
         "Equipment",
         "Material",
-        "Key Item"
+        "Key Item",
+        "Gadget"
     ];
     
     // Bounds check to avoid "index out of bounds" errors
@@ -173,6 +174,10 @@ function GetItemFromDatabase(_id) {
 
 function GetRandomItemID() {
     var _item_keys = variable_struct_get_names(global.item_database);
+    // Gadgets only come from Broccoli Kid, so they never spawn randomly
+    _item_keys = array_filter(_item_keys, function(_key) {
+        return global.item_database[$ _key].type != ITEM_TYPE.gadget;
+    });
     var _total_items = array_length(_item_keys);
     
     if (_total_items == 0) return "";

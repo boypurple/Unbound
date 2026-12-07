@@ -52,3 +52,59 @@ Nurse: Close your eyes for a moment...
 <<restoreParty()>>
 Nurse: There! Your health and VZI are fully restored.
 ===
+
+#__PrivCrochet_version:1
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 1400,247
+__PrivCrochet_tags: 
+title: BroccoliStart
+---
+Broccoli Kid: Hey! I'm Broccoli Kid. I fix up trash.
+<<if hasTrashItem()>>
+<<jump BroccoliTrash>>
+<<else>>
+Broccoli Kid: Got any busted junk? Bring me a "trash" item and I'll make it work again.
+<<endif>>
+===
+
+#__PrivCrochet_version:1
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 1600,247
+__PrivCrochet_tags: 
+title: BroccoliTrash
+---
+Broccoli Kid: Ooh, is that a piece of trash? I can fix it!
+<<if michaelInParty()>>
+<<jump BroccoliMichael>>
+<<else>>
+Broccoli Kid: But only Michael can handle my gadgets. Bring him along!
+<<endif>>
+===
+
+#__PrivCrochet_version:1
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 1800,247
+__PrivCrochet_tags: 
+title: BroccoliMichael
+---
+<<if michaelHasRoom()>>
+Broccoli Kid: Want me to fix it up for Michael?
+-> Yes, please.
+    <<jump BroccoliFix>>
+-> Not now.
+    Broccoli Kid: Come back anytime.
+<<else>>
+Broccoli Kid: Michael's pockets are full! Make some room first.
+<<endif>>
+===
+
+#__PrivCrochet_version:1
+__PrivCrochet_colorID: 0
+__PrivCrochet_position: 2000,247
+__PrivCrochet_tags: 
+title: BroccoliFix
+---
+Broccoli Kid: Hold on a second...
+<<fixTrash()>>
+Broccoli Kid: All fixed! Only Michael can use it in battle.
+===

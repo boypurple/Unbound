@@ -10,6 +10,7 @@
 #macro TAG_POISON    "poison"
 #macro TAG_NOCTURNE  "nocturne"
 #macro TAG_MAGIC     "magic"
+#macro TAG_FIRE      "fire"
 
 // ---- Status names: used by BattleApplyStatus() and the `statusImmune` lists ----
 #macro STATUS_STUN   "stun"
@@ -45,5 +46,5 @@ function BattleUnitName(_unit) {
 /// @func BattleAllTags()
 /// Every damage tag, in display order (used by the debug resist tab).
 function BattleAllTags() {
-	return [TAG_PHYSICAL, TAG_STENCH, TAG_NUKE, TAG_LIGHTNING, TAG_POISON, TAG_NOCTURNE, TAG_MAGIC];
+	return [TAG_PHYSICAL, TAG_STENCH, TAG_NUKE, TAG_LIGHTNING, TAG_POISON, TAG_NOCTURNE, TAG_MAGIC, TAG_FIRE];
 }

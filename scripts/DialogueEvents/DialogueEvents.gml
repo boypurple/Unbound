@@ -13,6 +13,10 @@ function DialogueEventsInit() {
     ChatterboxAddFunction("showDialog",   _de_show_dialog);
     ChatterboxAddFunction("restoreParty", _de_restore_party);
     ChatterboxAddFunction("partyNeedsRest", PartyNeedsRest);
+    ChatterboxAddFunction("hasTrashItem", HasTrashInParty);       // Broccoli Kid
+    ChatterboxAddFunction("michaelInParty", GadgetOwnerInParty);
+    ChatterboxAddFunction("michaelHasRoom", GadgetOwnerHasRoom);
+    ChatterboxAddFunction("fixTrash", FixTrashInParty);
 }
 
 // Resumes the dialogue box and properly updates its text variables.

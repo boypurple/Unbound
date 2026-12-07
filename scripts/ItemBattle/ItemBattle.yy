@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"ItemBattle",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"ItemBattle",
+  "parent":{
+    "name":"Item",
+    "path":"folders/Scripts/Jyotis/Item.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

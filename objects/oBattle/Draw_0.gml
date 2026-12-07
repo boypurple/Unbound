@@ -12,8 +12,8 @@ for(var i = 0; i < array_length(unitRenderOrder); i++)
 }
 
 //Draw ui boxes
-draw_sprite_stretched(sBox, 0, x + 75, y + 300, 565, 60)
-draw_sprite_stretched(sBox, 0, x, y + 300, 74, 60)
+draw_sprite_stretched(sBox, 0, x + 75, y + BATTLE_PANEL_Y, 565, BATTLE_PANEL_H)
+draw_sprite_stretched(sBox, 0, x, y + BATTLE_PANEL_Y, 74, BATTLE_PANEL_H)
 
 //Positions
 #macro COLLUMN_ENEMY 6
@@ -21,15 +21,21 @@ draw_sprite_stretched(sBox, 0, x, y + 300, 74, 60)
 #macro COLLUMN_HP 160
 #macro COLLUMN_PP 220
 
+//Panel layout (view is 360 high: heading + 3 rows must fit above the bottom edge)
+#macro BATTLE_PANEL_Y 268
+#macro BATTLE_PANEL_H 92
+#macro BATTLE_ROW_Y 290 // First name row
+#macro BATTLE_ROW_H 20
+
 //Draw Headings
 draw_set_font(fnMother3)
 draw_set_halign(fa_left)
 draw_set_valign(fa_top)
 draw_set_colour(c_gray)
-draw_text(x + COLLUMN_ENEMY, y + 302, "ENEMY")
-draw_text(x + COLLUMN_NAME, y + 302, "NAME")
-draw_text(x + COLLUMN_HP, y + 302, "HP")
-draw_text(x + COLLUMN_PP, y + 302, "PP")
+draw_text(x + COLLUMN_ENEMY, y + BATTLE_PANEL_Y + 2, "ENEMY")
+draw_text(x + COLLUMN_NAME, y + BATTLE_PANEL_Y + 2, "NAME")
+draw_text(x + COLLUMN_HP, y + BATTLE_PANEL_Y + 2, "HP")
+draw_text(x + COLLUMN_PP, y + BATTLE_PANEL_Y + 2, "PP")
 
 //Draw enemy names
 draw_set_font(fnMother3)
@@ -46,7 +52,7 @@ for(var i = 0; (i < array_length(enemyUnits)) && (_draw < _drawLimit); i++)
 		_draw++
 		draw_set_colour(c_white)
 		if(_char.id == _unitWithCurrentTurn) draw_set_colour(c_yellow)
-		draw_text(x + COLLUMN_ENEMY, y + 320 + (i * 20), _char.name)
+		draw_text(x + COLLUMN_ENEMY, y + BATTLE_ROW_Y + ((_draw - 1) * BATTLE_ROW_H), _char.name)
 	}
 }
 
@@ -58,17 +64,17 @@ for(var i = 0; i < array_length(partyUnits); i++)
 	var _char = partyUnits[i]
 	if(_char.id == _unitWithCurrentTurn) draw_set_colour(c_yellow)
 	if(_char.hp <= 0) draw_set_colour(c_red)
-	draw_text(x + COLLUMN_NAME, y + 320 + (i * 20), _char.name)
+	draw_text(x + COLLUMN_NAME, y + BATTLE_ROW_Y + (i * BATTLE_ROW_H), _char.name)
 	
 	draw_set_colour(c_white)
 	if(_char.hp < (_char.hpMax * .5)) draw_set_colour(c_orange)
 	if(_char.hp <= 0) draw_set_colour(c_red)
-	draw_text(x + COLLUMN_HP, y + 320 + (i * 20), string(_char.hp) + "/" + string(_char.hpMax))
+	draw_text(x + COLLUMN_HP, y + BATTLE_ROW_Y + (i * BATTLE_ROW_H), string(_char.hp) + "/" + string(_char.hpMax))
 	
 	draw_set_colour(c_white)
 	if(_char.pp < (_char.ppMax * .5)) draw_set_colour(c_orange)
 	if(_char.pp <= 0) draw_set_colour(c_red)
-	draw_text(x + COLLUMN_PP, y + 320 + (i * 20), string(_char.pp) + "/" + string(_char.ppMax))
+	draw_text(x + COLLUMN_PP, y + BATTLE_ROW_Y + (i * BATTLE_ROW_H), string(_char.pp) + "/" + string(_char.ppMax))
 	
 	draw_set_colour(c_white)
 }
