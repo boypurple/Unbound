@@ -13,6 +13,7 @@ enum ITEM_TYPE
     equipment,  // Evaluates to 1
     material,    // Evaluates to 2
     key_item,    // Evaluates to 3
+    gadget,      // Evaluates to 4 (fixed "trash" items from Broccoli Kid)
     COUNT
 }
 

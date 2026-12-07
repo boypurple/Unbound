@@ -57,12 +57,23 @@ if(!global.gamePaused && !_debug_blocking)
 		switch (_status) {
 			case "overworld":
 				// If there's an npc within interact range (radius check, not just touching)
-				_current_npc = instance_nearest(x, y, obj_npc);
-				if (instance_exists(_current_npc) && distance_to_object(_current_npc) <= NPC_INTERACT_RANGE) {
+				// Pick the closest npc that is really within range (instance_nearest compares origins only, so an npc
+				// that merely has a closer origin could win over the one you are standing next to)
+				_current_npc = noone;
+				var _best_dist = NPC_INTERACT_RANGE + 1;
+				with (obj_npc) {
+					var _dist = distance_to_object(other);
+					if (_dist <= NPC_INTERACT_RANGE && _dist < _best_dist) {
+						_best_dist = _dist;
+						other._current_npc = id;
+					}
+				}
+				if (instance_exists(_current_npc)) {
 					// Talk to npc
 					action(_current_npc._event);
 				}
-				else {
+				// Standing on a pickup: the pickup answers Space itself, so skip "No problem here."
+				else if (!place_meeting(x, y, obj_item_pickup)) {
 					open_dialog("No problem here.");
 				}
 				break;

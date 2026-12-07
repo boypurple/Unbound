@@ -29,3 +29,5 @@ chain_mail,Chain Mail,1,20,spr_armor,1,1,2,2,A comfortable armor made from small
 icy_plate,Icy Plate,1,100,spr_armor,2,1,5,10,This full armor gives you all the protection you need to go in hell. +10 against Flaming Sword.
 obsidian_plate,Obsidian Plate,1,100,spr_armor,3,1,5,10,This armor protects you against all type of attack but its so heavy that you can't walk or run.
 shovel,Shovel,1,5,spr_shovel,0,1,1,1,A simple shovel.
+trash_hairdryer,Trash Hairdryer,2,0,spr_black,0,1,1,10,A broken hairdryer. Someone handy might fix it.
+flamethrower,Flamethrower,4,0,spr_red,0,1,1,1,A rebuilt hairdryer that burns a whole row. Only Michael can use it.

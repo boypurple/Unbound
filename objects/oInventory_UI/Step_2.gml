@@ -122,14 +122,17 @@ if(global.gamePaused)
 		}
 		else if (inventoryCursor == 4)
 		{
-			// Character selection navigation
-			characterOptionSelected += (keyDown - keyUp)
-			characterOptionSelected = clamp(characterOptionSelected, 0, array_length(global.party) - 1)
-			
-			// Skip current character
-			if(characterOptionSelected == playerTab)
+			// Character selection navigation, skipping the current character
+			var _move = keyDown - keyUp
+			if(_move != 0)
 			{
-				characterOptionSelected = (characterOptionSelected + 1) mod array_length(global.party)
+				var _next = characterOptionSelected + _move
+				if(_next == playerTab) _next += _move
+				// Stay put if there is nobody further in that direction
+				if(_next >= 0 && _next < array_length(global.party))
+				{
+					characterOptionSelected = _next
+				}
 			}
 			
 			// ESC to return to item options
@@ -139,8 +142,9 @@ if(global.gamePaused)
 			}
 			
 			// Enter to execute item passing
-			if(keyActivate)
+			if(keyActivate && characterOptionSelected != playerTab)
 			{
+				var _passed = true
 				var _from_character = global.party[playerTab]
 				var _to_character = global.party[characterOptionSelected]
 				var _inv_data = GetCharacterInventory(_from_character.name)
@@ -165,17 +169,27 @@ if(global.gamePaused)
 					
 					if(_item != undefined)
 					{
-						// Remove from current character
-						RemoveItemFromCharacterInventory(_from_character.name, _item.id, _item.stack)
-						// Add to target character
-						AddItemToCharacterInventory(_to_character.name, _item.id, _item.stack)
-						show_debug_message("Passed " + _item.id + " from " + _from_character.name + " to " + _to_character.name)
+						// Give to target first; only remove from the giver if it fit
+						_passed = AddItemToCharacterInventory(_to_character.name, _item.id, _item.stack)
+						if(_passed)
+						{
+							RemoveItemFromCharacterInventory(_from_character.name, _item.id, _item.stack)
+							show_debug_message("Passed " + _item.id + " from " + _from_character.name + " to " + _to_character.name)
+						}
+						else
+						{
+							show_debug_message(_to_character.name + "'s inventory is full, " + _item.id + " stays with " + _from_character.name)
+						}
 					}
 				}
 				
 				// Return to item selection after action
-				inventoryCursor = 2
-				selectedItemIndex = -1
+				// (a failed pass stays here so another character can be picked)
+				if(_passed)
+				{
+					inventoryCursor = 2
+					selectedItemIndex = -1
+				}
 			}
 		}
 

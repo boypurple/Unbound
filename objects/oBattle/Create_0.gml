@@ -70,7 +70,7 @@ for(var i = 0; i < array_length(enemies); i++)
 //Make friends
 for(var i = 0; i < array_length(global.party); i++)
 {
-	partyUnits[i] = instance_create_depth(x + COLLUMN_NAME, y + 320 + i * 20, depth - 10, oBattleUnitPC, global.party[i])
+	partyUnits[i] = instance_create_depth(x + COLLUMN_NAME, y + BATTLE_ROW_Y + i * BATTLE_ROW_H, depth - 10, oBattleUnitPC, global.party[i])
 	array_push(units, partyUnits[i])
 }
 
@@ -180,6 +180,12 @@ function BattleStateSelectAction()
 					array_push(_menuOptions, [_subMenusArray[i], SubMenu, [_subMenus[$ _subMenusArray[i]]], true])
 				}
 			
+				//Items menu: usable items from this character's own inventory (gray when there are none)
+				var _itemOptions = BattleItemMenuOptions(_unit)
+				var _hasItems = array_length(_itemOptions) > 0
+				array_push(_itemOptions, ["Back", MenuGoBack, -1, true])
+				array_push(_menuOptions, ["Items", SubMenu, [_itemOptions, true], _hasItems])
+				
 				Menu(x + 10, y + 10, _menuOptions, , , )
 			}
 			else

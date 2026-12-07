@@ -46,19 +46,35 @@ function Menu(_x, _y, _options, _description = -1, _width = undefined, _height =
 	}
 }
 
-function SubMenu(_options)
+// _fit: resize the menu to the new options (otherwise it keeps the parent's size and scrolls)
+function SubMenu(_options, _fit = false)
 {
-	//Store old options in array and increase submenu level
+	//Store old options and size, then increase submenu level
 	optionsAbove[subMenuLevel] = options
+	sizeAbove[subMenuLevel] = [widthFull, heightFull, visibleOptionsMax]
 	subMenuLevel++
 	options = _options
 	hover = 0
+	
+	if(_fit)
+	{
+		draw_set_font(fnMother3)
+		for(var i = 0; i < array_length(options); i++)
+		{
+			widthFull = max(widthFull, string_width(options[i][0]) + xmargin * 2)
+		}
+		visibleOptionsMax = min(array_length(options), 10) //Longer lists scroll
+		heightFull = heightLine * (visibleOptionsMax + 1) + ymargin * 2
+	}
 }
 
 function MenuGoBack()
 {
 	subMenuLevel--
 	options = optionsAbove[subMenuLevel]
+	widthFull = sizeAbove[subMenuLevel][0]
+	heightFull = sizeAbove[subMenuLevel][1]
+	visibleOptionsMax = sizeAbove[subMenuLevel][2]
 	hover = 0
 }
 

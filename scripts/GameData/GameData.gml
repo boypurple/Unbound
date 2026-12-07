@@ -27,7 +27,7 @@ global.inventoryMaxSlots = 10
 global.inventories = {}
 
 global.inventory_tab_type = [
-    [ITEM_TYPE.consumable, ITEM_TYPE.equipment, ITEM_TYPE.material],
+    [ITEM_TYPE.consumable, ITEM_TYPE.equipment, ITEM_TYPE.material, ITEM_TYPE.gadget],
     [ITEM_TYPE.key_item]
 ]
 global.inventory_tab_name = [
